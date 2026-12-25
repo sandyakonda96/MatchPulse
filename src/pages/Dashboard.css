@@ -1,0 +1,860 @@
+
+/* ==========================================
+   MATCHPULSE - PREMIUM DASHBOARD DESIGN
+========================================== */
+
+.dashboard-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #292f38;
+  font-family: inherit;
+}
+
+/* ========== HERO SECTION ========== */
+
+.dashboard-hero {
+  position: relative;
+  min-height: 245px;
+  padding: 38px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #101b2d 0%, #173650 58%, #087c5b 100%);
+  box-shadow: 0 12px 30px rgba(16, 27, 45, 0.15);
+  color: #f7f3f3;
+}
+
+.dashboard-hero::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: 16%;
+  top: -210px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.dashboard-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 25%;
+  bottom: -210px;
+  border: 1px solid rgba(194, 177, 113, 0.1);
+  border-radius: 50%;
+}
+
+.dashboard-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.dashboard-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #fcf6f7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.dashboard-hero h1 {
+  margin: 0 0 14px;
+  color: #faf7f7;
+  font-size: clamp(27px, 3.2vw, 39px);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -1.1px;
+}
+
+.dashboard-hero h1 span {
+  color: #f5b544;
+}
+
+.dashboard-hero-content > p {
+  max-width: 560px;
+  margin: 0;
+  color: #d1e4f7;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dashboard-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: #41f7ab;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-live-dot {
+  width: 10px;
+  height: 10px;
+  background: #35e69b;
+  border-radius: 80%;
+  box-shadow: 0 0 0 5px rgba(53, 230, 155, 0.13);
+  animation: dashboardPulse 1.8s infinite;
+}
+
+@keyframes dashboardPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(53, 230, 155, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(53, 230, 155, 0.03);
+  }
+}
+
+/* Hero decorative artwork */
+
+.dashboard-hero-art {
+  position: relative;
+  width: 230px;
+  height: 190px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.hero-circle {
+  position: absolute;
+  border: 1px solid rgba(238, 228, 228, 0.18);
+  border-radius: 50%;
+}
+
+.hero-circle-one {
+  width: 180px;
+  height: 180px;
+}
+
+.hero-circle-two {
+  width: 135px;
+  height: 135px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-cricket-icon {
+  position: relative;
+  font-size: 88px;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.2));
+  transform: rotate(-12deg);
+}
+
+.hero-star {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: #f5b544;
+  font-size: 34px;
+}
+
+/* ========== SECTION HEADINGS ========== */
+
+.dashboard-stats-section,
+.dashboard-featured-section {
+  margin-top: 32px;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-overline {
+  display: block;
+  margin-bottom: 6px;
+  color: #07966b;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-section-heading h2 {
+  margin: 0;
+  color: #111d31;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-today-label,
+.dashboard-match-count {
+  padding: 8px 13px;
+  border: 1px solid #dcefe6;
+  border-radius: 30px;
+  background: #eaf7f0;
+  color: #07845e;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ========== STATISTICS GRID ========== */
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.dashboard-stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 145px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e7edf3;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(16, 27, 45, 0.035);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9e6d2;
+  box-shadow: 0 12px 24px rgba(16, 27, 45, 0.08);
+}
+
+.dashboard-stat-card:focus-visible {
+  outline: 3px solid rgba(7, 150, 107, 0.25);
+  outline-offset: 3px;
+}
+
+.dashboard-stat-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.dashboard-stat-icon.green {
+  background: #e5f7ef;
+  color: #07966b;
+}
+
+.dashboard-stat-icon.blue {
+  background: #eaf2ff;
+  color: #3978d4;
+}
+
+.dashboard-stat-icon.purple {
+  background: #f1eaff;
+  color: #8055c7;
+}
+
+.dashboard-stat-icon.gold {
+  background: #fff4dc;
+  color: #d49422;
+}
+
+.dashboard-stat-info {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.dashboard-stat-info p {
+  margin: 0 0 9px;
+  color: #718096;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.dashboard-stat-info h3 {
+  margin: 0 0 7px;
+  color: #101b2d;
+  font-size: 29px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.8px;
+}
+
+.dashboard-stat-info span {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dashboard-stat-arrow {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  color: #b0bdcb;
+  transition: 0.2s ease;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-arrow {
+  color: #07966b;
+  transform: translate(2px, -2px);
+}
+
+/* Second summary section: two cards */
+
+.dashboard-stats-section:nth-of-type(3) .dashboard-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-stats-section:nth-of-type(3) .dashboard-stat-card {
+  min-height: 120px;
+}
+
+/* ========== FEATURED MATCHES ========== */
+
+.dashboard-featured-section {
+  margin-bottom: 25px;
+}
+
+.dashboard-matches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Keep match card styling scoped to Dashboard */
+
+.dashboard-matches-grid > * {
+  min-width: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(16, 27, 45, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-matches-grid > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(16, 27, 45, 0.1);
+}
+
+/* ========== LOADING / ERROR / EMPTY ========== */
+
+.dashboard-loading {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #e7edf3;
+  border-radius: 13px;
+}
+
+.dashboard-loading svg {
+  color: #07966b;
+  animation: dashboardSpin 1.2s linear infinite;
+}
+
+@keyframes dashboardSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dashboard-error {
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border: 1px solid #fecaca;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+}
+
+.dashboard-error p {
+  margin: 0;
+}
+
+.dashboard-error button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #be123c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-empty {
+  min-height: 190px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 15px;
+}
+
+.dashboard-empty svg {
+  margin-bottom: 12px;
+  color: #07966b;
+}
+
+.dashboard-empty h3 {
+  margin: 0 0 7px;
+  color: #17243a;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.dashboard-empty p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+/* ========== TABLET RESPONSIVE ========== */
+
+@media (max-width: 1100px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-matches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-hero {
+    padding: 32px;
+  }
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+
+@media (max-width: 650px) {
+  .dashboard-hero {
+    min-height: 210px;
+    padding: 25px 22px;
+    border-radius: 15px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-hero-content > p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .dashboard-hero-art {
+    display: none;
+  }
+
+  .dashboard-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-stats-section,
+  .dashboard-featured-section {
+    margin-top: 25px;
+  }
+
+  .dashboard-stats-grid {
+    gap: 11px;
+  }
+
+  .dashboard-stat-card {
+    min-height: 125px;
+    padding: 14px 11px;
+    gap: 9px;
+  }
+
+  .dashboard-stat-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dashboard-stat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dashboard-stat-info p {
+    font-size: 10px;
+  }
+
+  .dashboard-stat-info h3 {
+    font-size: 24px;
+  }
+
+  .dashboard-stat-info span {
+    font-size: 9px;
+  }
+
+  .dashboard-stat-arrow {
+    top: 10px;
+    right: 9px;
+    width: 14px;
+  }
+
+  .dashboard-stats-section:nth-of-type(3) .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-matches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-today-label,
+  .dashboard-match-count {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard-stat-card {
+    flex-direction: column;
+  }
+
+  .dashboard-stat-info h3 {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================
+   PREMIUM DASHBOARD SECTION BACKGROUNDS
+========================================== */
+
+/* MATCH OVERVIEW */
+.dashboard-stats-section:nth-of-type(2) {
+  padding: 23px;
+  background: linear-gradient(120deg, #eaf2ff, #f4f7ff);
+  border: 1px solid #dce8fb;
+  border-radius: 18px;
+}
+
+/* Match overview cards */
+.dashboard-stats-section:nth-of-type(2) .dashboard-stat-card {
+  background: linear-gradient(145deg, #ffffff, #edf4ff);
+  border: 1px solid #d8e6fa;
+}
+
+.dashboard-stats-section:nth-of-type(2) .dashboard-stat-card:first-child {
+  border-left: 4px solid #07966b;
+}
+
+.dashboard-stats-section:nth-of-type(2) .dashboard-stat-card:nth-child(2) {
+  border-left: 4px solid #3978d4;
+}
+
+/* CRICKET ACTIVITY */
+.dashboard-stats-section:nth-of-type(3) {
+  padding: 23px;
+  background: linear-gradient(120deg, #e9f8f0, #f3fbf6);
+  border: 1px solid #d5eee0;
+  border-radius: 18px;
+}
+
+.dashboard-stats-section:nth-of-type(3) .dashboard-stat-card {
+  background: linear-gradient(145deg, #ffffff, #eaf8f0);
+  border: 1px solid #d4ecdf;
+  min-height: 125px;
+}
+
+.dashboard-stats-section:nth-of-type(3) .dashboard-stat-card:first-child {
+  border-left: 4px solid #07966b;
+}
+
+.dashboard-stats-section:nth-of-type(3) .dashboard-stat-card:nth-child(2) {
+  border-left: 4px solid #3978d4;
+}
+
+/* FEATURED MATCHES */
+.dashboard-featured-section {
+  padding: 23px;
+  background: linear-gradient(120deg, #fff6e8, #fffaf2);
+  border: 1px solid #f5e5c9;
+  border-radius: 18px;
+}
+
+.dashboard-featured-section .dashboard-overline {
+  color: #c47b16;
+}
+
+.dashboard-featured-section .dashboard-match-count {
+  background: #fff0d4;
+  border-color: #f5dfb5;
+  color: #a9680e;
+}
+
+/* Match cards */
+.dashboard-matches-grid > * {
+  border: 1px solid #e6eaf0;
+  background: #ffffff;
+}
+
+/* Section heading colors */
+.dashboard-stats-section .dashboard-section-heading h2 {
+  color: #142b48;
+}
+
+.dashboard-featured-section .dashboard-section-heading h2 {
+  color: #563b19;
+}
+
+/* Mobile spacing */
+@media (max-width: 650px) {
+  .dashboard-stats-section:nth-of-type(2),
+  .dashboard-stats-section:nth-of-type(3),
+  .dashboard-featured-section {
+    padding: 15px;
+    border-radius: 14px;
+  }
+}
+
+/* =================================
+   FEATURED MATCH CARDS - SPACING FIX
+================================= */
+
+.dashboard-matches-grid {
+  align-items: stretch;
+  gap: 20px;
+}
+
+.dashboard-matches-grid .match-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Match tournament and status badge spacing */
+.dashboard-matches-grid .match-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dashboard-matches-grid .match-card-header > * {
+  min-width: 0;
+}
+
+.dashboard-matches-grid .live-badge,
+.dashboard-matches-grid .upcoming-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* Team rows */
+.dashboard-matches-grid .team-row {
+  min-width: 0;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.dashboard-matches-grid .team-info {
+  min-width: 0;
+}
+
+.dashboard-matches-grid .team-info > * {
+  overflow-wrap: anywhere;
+}
+
+/* Commentary footer */
+.dashboard-matches-grid .match-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 15px;
+  min-width: 0;
+  line-height: 1.6;
+  border-top: 1px solid #e8edf3;
+  font-size: 12px;
+}
+
+.dashboard-matches-grid .match-footer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dashboard-matches-grid .match-footer p,
+.dashboard-matches-grid .match-footer span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.6;
+}
+
+/* Mobile spacing */
+@media (max-width: 650px) {
+  .dashboard-matches-grid {
+    gap: 15px;
+  }
+
+  .dashboard-matches-grid .match-card {
+    padding: 16px;
+  }
+
+  .dashboard-matches-grid .match-card-header {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .dashboard-matches-grid .match-footer {
+    font-size: 11px;
+    padding-top: 12px;
+  }
+}
+
+
+/* =================================
+   NAVBAR SEARCH TEXT VISIBILITY FIX
+================================= */
+
+
+/* NAVBAR SEARCH BAR - TEXT AND CURSOR FIX */
+
+.navbar-search-container .navbar-search input,
+.navbar-search input {
+  color: #151313 !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #0c0e0f !important;
+
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  cursor: text !important;
+  outline: none !important;
+  border: none !important;
+
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Placeholder */
+.navbar-search-container .navbar-search input::placeholder,
+.navbar-search input::placeholder {
+  color: #0a0c10 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  opacity: 1 !important;
+}
+
+/* Focus effect */
+.navbar-search-container .navbar-search:focus-within,
+.navbar-search:focus-within {
+  border-color: #020c10 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* Search cursor */
+.navbar-search,
+.navbar-search input {
+  cursor: text !important;
+}
+
+/* ==========================================
+   M7 ACCESSIBILITY & RESPONSIVE IMPROVEMENTS
+   Existing dashboard colors are preserved.
+========================================== */
+
+/* Native button reset for clickable statistic cards */
+.dashboard-stat-card {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus */
+.dashboard-stat-card:focus-visible,
+.dashboard-error button:focus-visible {
+  outline: 3px solid rgba(7, 150, 107, 0.35);
+  outline-offset: 4px;
+}
+
+/* Prevent grid and section overflow */
+.dashboard-page,
+.dashboard-stats-section,
+.dashboard-featured-section,
+.dashboard-stats-grid,
+.dashboard-matches-grid {
+  min-width: 0;
+}
+
+/* Better wrapping on smaller screens */
+@media (max-width: 650px) {
+  .dashboard-section-heading {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-hero-content {
+    min-width: 0;
+  }
+
+  .dashboard-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-error button {
+    min-height: 40px;
+    padding: 9px 16px;
+  }
+}
+
+/* Respect user's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *,
+  .dashboard-page *::before,
+  .dashboard-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,427 @@
+
+/* =================================
+   ADMIN DASHBOARD - MAIN
+================================= */
+
+.admin-dashboard {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #dfe8f3;
+  color: #172337;
+  box-sizing: border-box;
+}
+
+.admin-dashboard * {
+  box-sizing: border-box;
+}
+
+.admin-heading {
+  margin-bottom: 28px;
+}
+
+.admin-heading h1 {
+  margin: 0 0 8px;
+  color: #172337;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.admin-heading p {
+  margin: 0;
+  color: #1b6ae1;
+  font-size: 14px;
+}
+
+/* =================================
+   COMMON SECTION CARDS
+================================= */
+
+.admin-create-match,
+.admin-match-management,
+.admin-user-management {
+  background: #d2c7d6;
+  border: 1px solid #dae6f6;
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 20px rgba(27, 45, 75, 0.045);
+}
+
+.admin-create-match h2,
+.admin-match-header h2,
+.admin-user-header h2 {
+  margin: 0 0 8px;
+  color: #1c2b43;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.admin-match-header p,
+.admin-user-header p {
+  margin: 0;
+  color: #8491a5;
+  font-size: 13px;
+}
+
+/* =================================
+   CREATE / EDIT MATCH FORM
+================================= */
+
+.admin-create-match form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+.admin-create-match form label {
+  display: block;
+  margin-bottom: -5px;
+  color: #313234;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.admin-create-match form input,
+.admin-create-match form select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dce4ee;
+  border-radius: 10px;
+  background: #f9fbfd;
+  color: #24344d;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.admin-create-match form input:focus,
+.admin-create-match form select:focus {
+  border-color: #0b9870;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(11, 152, 112, 0.11);
+}
+
+.admin-create-match form input::placeholder {
+  color: #131415;
+}
+
+.admin-create-match form button {
+  min-height: 45px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #07966d, #087d60);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-create-match form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(8, 125, 96, 0.2);
+}
+
+.admin-create-match form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-create-match form .admin-cancel-btn {
+  background: #96c2f7;
+  color: #9bbaea;
+}
+
+.admin-create-match form .admin-cancel-btn:hover {
+  background: #e1e7ef;
+  box-shadow: none;
+}
+
+.admin-message,
+.admin-user-message {
+  padding: 12px 15px;
+  margin: 18px 0 0;
+  border-radius: 9px;
+  background: #eaf8f2;
+  color: #087b59;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =================================
+   SECTION HEADERS
+================================= */
+
+.admin-match-header,
+.admin-user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.admin-refresh-btn {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid #cceee2;
+  border-radius: 9px;
+  background: #edfaf5;
+  color: #087d5b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-refresh-btn:hover {
+  background: #d9f5e9;
+}
+
+/* =================================
+   MATCH MANAGEMENT
+================================= */
+
+.admin-match-list,
+.admin-user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.admin-match-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  background: #fbfcfe;
+  transition: 0.2s ease;
+}
+
+.admin-match-card:hover,
+.admin-user-card:hover {
+  border-color: #b9e9d9;
+  background: #f1e5e5;
+  box-shadow: 0 5px 15px rgba(30, 60, 90, 0.06);
+}
+
+.admin-match-info h3 {
+  margin: 0 0 10px;
+  color: #0e67f5;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.admin-match-info p {
+  margin: 5px 0;
+  color: #2c3037;
+  font-size: 13px;
+}
+
+.admin-status {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #e8f8f1;
+  color: #057554;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.admin-match-actions,
+.admin-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.admin-edit-btn,
+.admin-delete-btn {
+  min-height: 37px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-edit-btn {
+  background: #668edc;
+  color: #3869c8;
+}
+
+.admin-edit-btn:hover {
+  background: #dce8ff;
+}
+
+.admin-delete-btn {
+  background: #fff0f0;
+  color: #d94b55;
+}
+
+.admin-delete-btn:hover {
+  background: #ffe0e1;
+}
+
+.admin-delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =================================
+   USER MANAGEMENT
+================================= */
+
+.admin-user-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #b1c9ea;
+  border-radius: 13px;
+  background: #eef2fb;
+  transition: 0.2s ease;
+}
+
+.admin-user-info h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 7px;
+  color: #1c2b43;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.admin-user-info p {
+  margin: 0 0 7px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-user-info small {
+  color: #9aa5b5;
+  font-size: 11px;
+}
+
+.admin-you-label {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #e5f7ef;
+  color: #07845e;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.admin-user-actions select {
+  height: 38px;
+  min-width: 100px;
+  padding: 0 10px;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #33445e;
+  font-size: 12px;
+  outline: none;
+}
+
+.admin-user-actions select:focus {
+  border-color: #0b9870;
+}
+
+/* =================================
+   LOADING / EMPTY STATES
+================================= */
+
+.admin-match-management > p,
+.admin-user-management > p {
+  padding: 22px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #8491a5;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 20px 14px;
+  }
+
+  .admin-heading h1 {
+    font-size: 25px;
+  }
+
+  .admin-create-match,
+  .admin-match-management,
+  .admin-user-management {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .admin-create-match form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-match-card,
+  .admin-user-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-match-actions,
+  .admin-user-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .admin-match-header,
+  .admin-user-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 16px 10px;
+  }
+
+  .admin-heading h1 {
+    font-size: 22px;
+  }
+
+  .admin-match-header,
+  .admin-user-header {
+    flex-direction: column;
+  }
+
+  .admin-match-actions button,
+  .admin-user-actions button {
+    flex: 1;
+  }
+
+  .admin-user-actions select {
+    flex: 1;
+  }
+}
