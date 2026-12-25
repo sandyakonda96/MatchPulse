@@ -7,10 +7,20 @@ const pool = new Pool({
   host: process.env.DB_HOST,
   database: process.env.DB_NAME,
   password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORT || 5433,
+  port: Number(process.env.DB_PORT) || 5432,
+
+  // Neon PostgreSQL SSL connection
+  ssl: {
+    rejectUnauthorized: false,
+  },
+
+  // Connection pool settings
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
 });
 
-// Database connection test
+// Test database connection
 pool.connect()
   .then((client) => {
     console.log("PostgreSQL Connected Successfully!");
@@ -20,9 +30,9 @@ pool.connect()
     console.error("Database Connection Error:", error.message);
   });
 
-// Handle database errors
+// Handle unexpected database errors
 pool.on("error", (error) => {
-  console.error("PostgreSQL Error:", error.message);
+  console.error("PostgreSQL Pool Error:", error.message);
 });
 
 module.exports = pool;
