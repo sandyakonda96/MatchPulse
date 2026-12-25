@@ -28,12 +28,21 @@ const app = express();
 const server = http.createServer(app);
 
 // ===============================
+// ALLOWED FRONTEND ORIGINS
+// ===============================
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://match-pulse-alpha.vercel.app"
+];
+
+// ===============================
 // EXPRESS MIDDLEWARE
 // ===============================
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
   })
@@ -113,7 +122,7 @@ app.get("/api/protected", authMiddleware, (req, res) => {
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true
   }
