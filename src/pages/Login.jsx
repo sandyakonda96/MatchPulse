@@ -10,43 +10,65 @@ function Login() {
 
   const [formData, setFormData] = useState({
     email: "",
-    password: ""
+    password: "",
   });
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setMessage("");
     setLoading(true);
 
     try {
-      const response = await API.post(
-        "/api/auth/login",
-        formData
-      );
+      const response = await API.post("/api/auth/login", {
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
 
-      localStorage.setItem("token", response.data.token);
+      const { token, user } = response.data || {};
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify(response.data.user)
-      );
+      if (!token || !user) {
+        throw new Error("Invalid login response from server.");
+      }
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       setMessage("Login successful!");
-      navigate("/");
+
+      navigate("/", { replace: true });
     } catch (error) {
-      setMessage(
-        error.response?.data?.message || "Login failed!"
+      console.error(
+        "Login Error:",
+        error.response?.data || error.message
       );
+
+      if (error.response) {
+        setMessage(
+          error.response.data?.message ||
+            `Login failed. Server returned ${error.response.status}.`
+        );
+      } else if (error.request) {
+        setMessage(
+          "Unable to connect to the server. Please try again."
+        );
+      } else {
+        setMessage(error.message || "Login failed!");
+      }
     } finally {
       setLoading(false);
     }
@@ -56,11 +78,14 @@ function Login() {
     <div className="auth-container">
       <div className="auth-card">
         <h1>MatchPulse</h1>
+
         <h2>Welcome Back!</h2>
+
         <p>Login to continue your cricket journey.</p>
 
         <form onSubmit={handleLogin} aria-label="Login form">
           <label htmlFor="login-email">Email</label>
+
           <input
             id="login-email"
             type="email"
@@ -73,6 +98,7 @@ function Login() {
           />
 
           <label htmlFor="login-password">Password</label>
+
           <input
             id="login-password"
             type="password"
