@@ -1,12 +1,15 @@
 
 import { io } from "socket.io-client";
 
-const liveSocket = io("http://localhost:5000", {
+// Production backend URL (Render)
+const SOCKET_URL = "https://matchpulse-xn7v.onrender.com";
+
+const liveSocket = io(SOCKET_URL, {
   autoConnect: false,
   reconnection: true,
   reconnectionAttempts: Infinity,
   reconnectionDelay: 1000,
-  transports: ["websocket", "polling"]
+  transports: ["websocket", "polling"],
 });
 
 liveSocket.latestMatchData = null;
@@ -22,13 +25,13 @@ const normalizeDelivery = (delivery) => ({
   ),
   outcome: String(
     delivery.outcome ??
-    (
-      delivery.is_wicket === true ||
-      delivery.is_wicket === "true"
-        ? "W"
-        : delivery.runs ?? "0"
-    )
-  )
+      (
+        delivery.is_wicket === true ||
+        delivery.is_wicket === "true"
+          ? "W"
+          : delivery.runs ?? "0"
+      )
+  ),
 });
 
 const mergeDeliveries = (newDeliveries) => {
@@ -75,7 +78,7 @@ liveSocket.on("connect", () => {
   liveSocket.replayCompleted = false;
 
   liveSocket.emit("match:resume", {
-    lastSequence: liveSocket.lastSequence
+    lastSequence: liveSocket.lastSequence,
   });
 });
 
@@ -168,8 +171,8 @@ liveSocket.on("match:update", (data) => {
       {
         match_id: data.matchId ?? data.match_id ?? data.id,
         sequence_no: sequenceNo,
-        outcome
-      }
+        outcome,
+      },
     ]);
   }
 });
