@@ -101,7 +101,7 @@ No public demo credentials are provided.
 | Role Management | Implemented |
 | Live Match Updates | Implemented |
 | Ball-by-Ball Updates | Implemented |
-| Predictions | Implemented; final settlement verification pending |
+| Predictions | Implemented |
 | Leaderboard | Implemented |
 | Fan Chat and Moderation | Implemented |
 | Ask Match | Implemented |
